@@ -43,3 +43,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# cypress (contas de teste e artefatos de execução)
+cypress.env.json
+/cypress/screenshots/
+/cypress/videos/
+/cypress/downloads/
