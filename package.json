@@ -10,7 +10,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "cy:open": "cypress open --e2e",
+    "cy:run": "cypress run"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
@@ -37,6 +39,7 @@
     "@types/react-dom": "^19",
     "@types/web-push": "3.6.4",
     "@vitejs/plugin-react": "^4.7.0",
+    "cypress": "^14.5.4",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "jsdom": "^26.1.0",

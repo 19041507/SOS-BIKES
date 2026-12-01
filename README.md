@@ -62,6 +62,29 @@ npm run test:e2e
 
 O reset recria o banco local a partir das migrations; as contas de teste são criadas pelo próprio teste. A configuração local desativa a confirmação de e-mail apenas nesse ambiente. O workflow do GitHub Actions executa Vitest e Playwright em Pull Requests.
 
+### Cypress: testes do site publicado (Projeto Integrador)
+
+A pasta `cypress/` testa o site no ar (por padrão `https://sos-bikes.vercel.app`), tela por tela, com cenários positivos e negativos:
+
+| Spec | Tela / fluxo |
+|---|---|
+| `01-login` | Login de ciclista e mecânico, senha errada, perfil errado, campos vazios, sair |
+| `02-cadastro` | Criar conta, campos obrigatórios, termos, e-mail repetido |
+| `03-recuperar-senha` | Pedido do link, e-mail inválido, link vencido, `/nova-senha` sem link |
+| `04-acesso-e-paginas` | Áreas protegidas, perfil certo em cada área, termos, privacidade, 404 |
+| `05-ciclista-pedido` | Etapas do pedido de socorro, localização, envio e cancelamento |
+| `06-atendimento-completo` | Ciclista e mecânico do pedido à avaliação, recusa, cancelamento com motivo |
+| `07-mecanico-painel` | Disponibilidade, resumo do painel, histórico e detalhes |
+| `08-perfil` | Troca de senha, dados pessoais, CPF/idade, bicicletas |
+| `09-chamados-favoritos` | Meus chamados, favoritos, perfil público do mecânico |
+
+1. Copie `cypress.env.example.json` para `cypress.env.json` (fica fora do Git) e informe uma conta de ciclista e uma de mecânico **de teste**.
+2. Rode `npm run cy:run` (headless) ou `npm run cy:open` (interface do Cypress). Para outro endereço: `CYPRESS_BASE_URL=http://localhost:3000 npm run cy:run`.
+
+Os prints de evidência de cada cenário ficam em `cypress/screenshots/`, com a URL da página visível.
+
+**Atenção:** estes testes usam o banco real do ambiente testado. Eles criam e encerram chamados entre as duas contas, deixam avaliações, trocam a senha do ciclista e a restauram em seguida, e cadastram contas descartáveis `@mailinator.com`. Use somente contas de teste. Ao final, o mecânico de teste fica marcado como disponível.
+
 ## Login
 
 O login usa o Supabase Auth (e-mail e senha). No formulário, a pessoa escolhe "Sou ciclista" ou "Sou mecânico"; se a conta for do outro tipo, o login avisa qual opção escolher.
