@@ -77,6 +77,8 @@ A pasta `cypress/` testa o site no ar (por padrão `https://sos-bikes.vercel.app
 | `07-mecanico-painel` | Disponibilidade, resumo do painel, histórico e detalhes |
 | `08-perfil` | Troca de senha, dados pessoais, CPF/idade, bicicletas |
 | `09-chamados-favoritos` | Meus chamados, favoritos, perfil público do mecânico |
+| `10-defeitos-conhecidos` | Reproduz os defeitos BUG-01 e BUG-02 (ficam pulados até serem corrigidos) |
+| `12-foto-perfil` | Envio de foto PNG, recusa de PDF e de arquivo acima de 5 MB |
 
 1. Copie `cypress.env.example.json` para `cypress.env.json` (fica fora do Git) e informe uma conta de ciclista e uma de mecânico **de teste**.
 2. Rode `npm run cy:run` (headless) ou `npm run cy:open` (interface do Cypress). Para outro endereço: `CYPRESS_BASE_URL=http://localhost:3000 npm run cy:run`.
