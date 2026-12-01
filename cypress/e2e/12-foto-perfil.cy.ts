@@ -1,75 +1,49 @@
-import { conta } from "../support/commands";
-
-describe("Testes de Foto de Perfil", () => {
+describe("Foto de perfil do ciclista", () => {
   beforeEach(() => {
     cy.entrar("ciclista");
     cy.visitar("/ciclista/perfil");
   });
 
-  const fotoPNG = {
-    contents: Cypress.Buffer.from(
-      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/aWQAAAAASUVORK5CYII=",
-      "base64"
-    ),
-    fileName: "foto-teste.png",
-    mimeType: "image/png",
+  /** Escolhe o arquivo no formulário "Foto do perfil" e clica em "Enviar foto". */
+  const enviarFoto = (arquivo: string | Cypress.FileReference) => {
+    cy.contains("h3", "Foto do perfil")
+      .closest("form")
+      .within(() => {
+        cy.get('input[name="arquivo"]').selectFile(arquivo);
+        cy.contains("button", "Enviar foto").click();
+      });
   };
 
-  it("CT61 - Deve aceitar uma imagem PNG válida", () => {
-    cy.contains("h3", "Foto do perfil")
-      .closest("form")
-      .find('input[name="arquivo"]')
-      .selectFile(fotoPNG);
+  it("CT74 - [positivo] aceita uma imagem PNG válida", () => {
+    enviarFoto("cypress/fixtures/foto-perfil.png");
 
-    cy.contains("h3", "Foto do perfil")
-      .closest("form")
-      .contains("button", "Enviar foto")
-      .click();
-
-    cy.contains("Foto atualizada.", { timeout: 15000 }).should("be.visible");
+    cy.contains("Foto atualizada.").should("be.visible");
+    cy.evidencia("CT74 - foto PNG aceita");
   });
 
-  it("CT62 - Deve rejeitar um arquivo PDF", () => {
-    const pdf = {
+  it("CT75 - [negativo] recusa um arquivo PDF", () => {
+    enviarFoto({
       contents: Cypress.Buffer.from("%PDF-1.4 arquivo de teste"),
       fileName: "documento.pdf",
       mimeType: "application/pdf",
-    };
-
-    cy.contains("h3", "Foto do perfil")
-      .closest("form")
-      .find('input[name="arquivo"]')
-      .selectFile(pdf);
-
-    cy.contains("h3", "Foto do perfil")
-      .closest("form")
-      .contains("button", "Enviar foto")
-      .click();
+    });
 
     cy.get('[role="alert"]')
       .should("be.visible")
-      .and("contain.text", "imagem");
+      .and("contain.text", "Use uma imagem JPG, PNG ou WebP.");
+    cy.evidencia("CT75 - PDF recusado");
   });
 
-  it("CT63 - Deve rejeitar imagem acima de 5 MB", () => {
-    const imagemGrande = {
+  it("CT76 - [negativo] recusa imagem acima de 5 MB", () => {
+    enviarFoto({
       contents: new Uint8Array(5 * 1024 * 1024 + 1),
       fileName: "imagem-grande.png",
       mimeType: "image/png",
-    };
-
-    cy.contains("h3", "Foto do perfil")
-      .closest("form")
-      .find('input[name="arquivo"]')
-      .selectFile(imagemGrande);
-
-    cy.contains("h3", "Foto do perfil")
-      .closest("form")
-      .contains("button", "Enviar foto")
-      .click();
+    });
 
     cy.get('[role="alert"]')
       .should("be.visible")
       .and("contain.text", "A imagem deve ter no máximo 5 MB.");
+    cy.evidencia("CT76 - imagem acima de 5 MB recusada");
   });
 });
